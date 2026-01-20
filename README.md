@@ -137,12 +137,60 @@ The application is fully responsive and works on:
 
 All components use Tailwind CSS with responsive breakpoints for optimal viewing on all devices.
 
+## Deployment
+
+### Deploying to Vercel
+
+This application is configured for deployment on Vercel. Follow these steps:
+
+1. **Install Vercel CLI** (optional, you can also use the web interface):
+   ```bash
+   npm i -g vercel
+   ```
+
+2. **Deploy to Vercel**:
+   ```bash
+   vercel
+   ```
+   Or connect your GitHub repository to Vercel through the [Vercel Dashboard](https://vercel.com/dashboard).
+
+3. **Set Environment Variables**:
+   In your Vercel project settings, add:
+   - `JWT_SECRET`: A secure random string for JWT token signing
+
+4. **Important Database Note**:
+   ⚠️ **The current setup uses an in-memory SQLite database which won't persist data on Vercel serverless functions.**
+   
+   For production, you should:
+   - Use a cloud database like **MongoDB Atlas**, **PostgreSQL** (Supabase, Neon, etc.), or **PlanetScale**
+   - Update the database connection in `api/[...route].js` to use your cloud database
+   - The in-memory database is only suitable for testing/demos
+
+5. **Build Configuration**:
+   - Build Command: `cd client && npm install && npm run build`
+   - Output Directory: `client/dist`
+   - Install Command: `npm install`
+
+### Alternative: Deploy Frontend and Backend Separately
+
+You can also deploy:
+- **Frontend** to Vercel (static hosting)
+- **Backend** to Railway, Render, or another Node.js hosting service
+
+If deploying separately, update `client/src/utils/api.js` to point to your backend URL:
+```javascript
+const api = axios.create({
+  baseURL: process.env.VITE_API_URL || 'https://your-backend-url.com/api',
+  // ...
+});
+```
+
 ## Notes
 
-- The SQLite database (`quiz.db`) is created automatically on first server start
+- The SQLite database (`quiz.db`) is created automatically on first server start (local development)
 - JWT tokens expire after 7 days
 - Default JWT secret is set for development (change in production)
-- Server runs on port 5000, client on port 3000
+- Server runs on port 5000, client on port 3000 (local development)
 
 ## Future Enhancements
 
